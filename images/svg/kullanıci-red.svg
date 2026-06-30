@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="69" height="71.162" viewBox="0 0 69 71.162">
+  <g id="Group_3" data-name="Group 3" transform="translate(1822 -2562.383)">
+    <ellipse id="Ellipse_7" data-name="Ellipse 7" cx="34.5" cy="32.5" rx="34.5" ry="32.5" transform="translate(-1822 2568)" fill="#fff5f8"/>
+    <g id="Group_2" data-name="Group 2" transform="translate(-2201.139 1796.786)">
+      <circle id="Ellipse_6" data-name="Ellipse 6" cx="17.996" cy="17.996" r="17.996" transform="translate(395.162 766.597)" stroke-width="2" stroke="#f4346d" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+      <path id="Path_278" data-name="Path 278" d="M381.139,815.231a32.019,32.019,0,1,1,64.038,0" transform="translate(0 19.377)" fill="none" stroke="#f4346d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+      <path id="Path_279" data-name="Path 279" d="M400.556,815.305l-8.611-8.611,7.008-21.4a1.687,1.687,0,0,1,3.206,0l7.008,21.4Z" transform="translate(12.602 20.453)" fill="none" stroke="#f4346d" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

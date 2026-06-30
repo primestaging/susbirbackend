@@ -1,0 +1,215 @@
+
+a:hover{
+    text-decoration: none!important;
+}
+
+.loading {
+
+    width: 100%;
+
+    height: 100%;
+
+    position: fixed;
+
+    top: 0;
+
+    right: 0;
+
+    bottom: 0;
+
+    left: 0;
+
+	z-index:9999;
+
+    background-color: rgba(0,0,0,.5);
+
+}
+
+.loading-wheel {
+
+    width: 20px;
+
+    height: 20px;
+
+    margin-top: -40px;
+
+    margin-left: -40px;
+
+    
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    
+
+    border-width: 30px;
+
+    border-radius: 50%;
+
+    -webkit-animation: spin 1s linear infinite;
+
+}
+
+.style-2 .loading-wheel {
+
+    border-style: double;
+
+    border-color: #ccc transparent;
+
+}
+
+@-webkit-keyframes spin {
+
+    0% {
+
+        -webkit-transform: rotate(0);
+
+    }
+
+    100% {
+
+        -webkit-transform: rotate(-360deg);
+
+    }
+
+}
+
+
+
+.table {
+
+    border-collapse: separate;
+
+    border-spacing: 0 1.4em;
+
+  }
+
+
+
+a.disabled {
+
+    pointer-events: none;
+
+    cursor: default;
+
+    background: none;
+
+  }
+
+
+
+a.kategorilist {
+
+    color: #212529;
+
+}
+
+.white-bg{
+
+	background:white;
+
+}
+
+
+
+.kirmizibalon {
+
+    top: 8px;
+
+    right: 5px;
+
+    background: #F4346D;
+
+    border-radius: 50%;
+
+    width: 19px;
+
+    height: 19px;
+
+    line-height: 17px;
+
+    position: absolute;
+
+    font-size: 10px;
+
+    color: #fff;
+
+    padding: 1px 1px 0 0;
+    
+    text-align: center;
+
+}
+
+
+
+.adresim { color:#707070; font-size:15px;}
+
+
+
+.uyari-bildiri {
+
+
+
+font-size: 15px;
+
+}
+
+
+
+span.page-numbers.dots {
+
+    color: #fff ;
+
+}
+
+.company-box p.for-gsm {
+    margin-bottom: 0;
+    font-size: 10px;
+    color: #B4B4B4;
+}
+
+
+
+.elm-button {
+    font-weight: bold;
+      background: #31CB72;
+      color: #fff;
+    font-size: 15px;
+    height: 50px; 
+   line-height: 45px;
+   max-width: 209px;
+   width:100%; 
+   border: 1px solid #31CB72; 
+   border-radius: 30px;    
+  display: inline-block;
+  margin-bottom:  50px;
+     
+  }
+  .elm-button:hover {
+    background: #fff;
+    color: #31CB72;
+    transition: 0.4s;
+    text-decoration: none;
+  }
+  
+  .uye-cat-new {
+  padding: 15px;
+  background: #BEBEBE;
+  border: 1px solid #F4346D;
+  border-radius: 10px;
+  color: #F4346D;
+  width: fit-content;
+}
+
+.uye-cat-new a{
+   
+    color: #F4346D;
+  }
+
+  .uye-cat-new a:hover{
+   
+    color: #FFF5F8;
+  }

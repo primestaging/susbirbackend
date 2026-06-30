@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="28.983" height="28.983" viewBox="0 0 28.983 28.983">
+  <defs>
+    <filter id="Ellipse_35" x="0" y="0" width="28.983" height="28.983" filterUnits="userSpaceOnUse">
+      <feOffset dy="2" input="SourceAlpha"/>
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feFlood flood-opacity="0.596"/>
+      <feComposite operator="in" in2="blur"/>
+      <feComposite in="SourceGraphic"/>
+    </filter>
+  </defs>
+  <g id="Group_3291" data-name="Group 3291" transform="translate(6 4)">
+    <g transform="matrix(1, 0, 0, 1, -6, -4)" filter="url(#Ellipse_35)">
+      <circle id="Ellipse_35-2" data-name="Ellipse 35" cx="8.491" cy="8.491" r="8.491" transform="translate(6 4)" fill="#fff"/>
+    </g>
+    <line id="Line_37" data-name="Line 37" x1="5.055" y2="5.055" transform="translate(5.964 5.964)" fill="none" stroke="#707070" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+    <line id="Line_38" data-name="Line 38" x1="5.055" y1="5.055" transform="translate(5.964 5.964)" fill="none" stroke="#707070" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"/>
+  </g>
+</svg>

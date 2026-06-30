@@ -1,0 +1,8 @@
+.pagination-here { margin-top: 70px; }
+.pagination-here ul li { margin-right: 5px; display: inline-block; background: #BEBEBE; width: 25px; height:25px; line-height: 25px; border-radius: 10px; text-align: center; }
+.pagination-here ul li a { color:#fff; font-size: 15px; } 
+.pagination-here .active { background: #31CB72; color:#fff;}
+
+.pagination-here a { margin-right: 5px; display: inline-block; background: #BEBEBE; width: 25px; height:25px; line-height: 25px; border-radius: 10px; text-align: center; color:#fff; font-size: 15px;}
+.pagination-here .current { background: #31CB72; color:#fff;background: #31CB72;  margin-right: 5px;    display: inline-block;width: 25px;height: 25px;line-height: 25px;border-radius: 10px;text-align: center;color: #fff;font-size: 15px;}
+

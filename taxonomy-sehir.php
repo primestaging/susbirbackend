@@ -1,0 +1,193 @@
+<?php
+
+get_header();
+global $wp;
+$filter_form_action = home_url(add_query_arg(array(), $wp->request));
+
+?>
+
+
+
+<section>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-6 for-header-push">
+                <div class="account-title-all">
+                    <ul>
+                        <li> <a href="<?php echo site_url(); ?>"> Anasayfa</a></li>
+                        <li> <a href="#" style="cursor: auto !important;"> > </a> </li>
+                        <li> <a class="active" href="#"><?php wp_title(''); ?> </a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-6"></div>
+        </div>
+    </div>
+</section>
+
+<section id="all-urunler" class="pt-10">
+
+    <div class="container content">
+        <div class="row pt-10">
+            <div class="col-md-4 text-left">
+                <h3 class="all-h3 md-center pt-10"> <img src="<?php echo get_theme_file_uri('images/svg/pink-right.svg'); ?>" alt=""> <?php wp_title(''); ?> </h3>
+            </div>
+            <div class="col-md-8 text-right-m button-wrapper">
+                <form method="GET" action="<?php echo $filter_form_action; ?>">
+                    <div class="company-box inline-block pl-05 btn-mobile">
+                        <select name="sirala" id="sirala" class="selectpicker max-w">
+                            <?php
+                            $optionList = array("newest" => "En Yeniler", "az" => "A-Z’den Sırala", "za" => "Z-A’ya Sırala");
+                            foreach ($optionList as $optKey => $optVal) {
+                                ?>
+                                <option <?php if ($sirala_id == $optKey) : echo "selected";
+                                            endif; ?> value="<?php echo $optKey; ?>"><?php echo $optVal; ?></option>
+                            <?php
+                            }
+
+                            ?>
+                        </select>
+                    </div>
+                    <input type="submit" />
+                </form>
+            </div>
+            <div class="col-md-12 text-center pt-18">
+                <div class="input-box fs-15 search-input-wrapper"><input class="ürün-input relative" type="text" placeholder="<?php wp_title(''); ?> Kategorisinde Arayın...">
+                    <div class="for-search"> <img src="<?php echo get_theme_file_uri('images/svg/search-down.svg'); ?>" alt=""> Ara </div>
+                </div>
+            </div>
+            <div class="col-md-12">
+                <h2 class="fs-20 semi-bold pt-50 mb-05 pembe text-left">Portalda Bulanan Ürünler</h2>
+            </div>
+        </div>
+        <div class="product-search-list">
+            <?php
+            $cat_id = get_query_var('cat');
+
+
+
+
+            $args = array(
+                'post_type' => 'urun',
+                //'posts_per_page' => 1,// bunu aktif etme ayarlar kısmından okumadan ayarla
+                //  'paged' => get_query_var('paged'),//bu zaten default geliyor extradan yapmaya gerek yok
+
+            );
+            $args["orderby"] = "date";
+            $args["order"] = "DESC";
+            $sehir_id = null;
+            if (null !== get_query_var('sehir') and !empty(get_query_var('sehir'))) {
+
+                $sehir_id = get_query_var('sehir');
+                $args['tax_query'] = array(
+                    array(
+                        'taxonomy' => 'sehir',
+                        'field'    => 'term_id',
+                        'terms'    => $sehir_id,
+                    ),
+                );
+            }
+
+            $sirala_id = null;
+            if (null !== get_query_var('sirala') and !empty(get_query_var('sirala'))) {
+                $sirala_id = get_query_var('sirala');
+                if (in_array($sirala_id, array("az", "za", "newest"))) {
+                    if ($sirala_id == "az") {
+                        $args["orderby"] = "title";
+                        $args["order"] = "ASC";
+                    } elseif ($sirala_id == "za") {
+                        $args["orderby"] = "title";
+                        $args["order"] = "DESC";
+                    } elseif ($sirala_id == "newest") {
+                        $args["orderby"] = "date";
+                        $args["order"] = "DESC";
+                    }
+                }
+            }
+            global $wp_query;
+            //print_r(array_merge( $wp_query->query_vars, $args ));exit;
+            query_posts(array_merge($wp_query->query_vars, $args));
+            if (have_posts()) : while (have_posts()) : the_post();
+                    ?>
+                    <div class="row horizontal-list-item">
+                        <div class="col-md-2">
+                            <div class="img-box">
+                                <a href="<?php echo get_permalink() ?>">
+                                    <?php
+                                            if (has_post_thumbnail()) : the_post_thumbnail("thumbnail");
+                                            else :
+                                                ?>
+                                        <img class="bg-white" src="defaultimage.jpg" alt="">
+                                    <?php
+                                            endif; ?>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="horizontal-list-item__content col-md-10">
+                            <h3>
+                                <?php if (get_field('latince_isim')) : ?>
+                                    <a href="<?php echo get_permalink() ?>" class="horizontal-list-item__title"><?php the_field('latince_isim'); ?></a>
+                                <?php else : ?>
+                                    <a href="<?php echo get_permalink() ?>" class="horizontal-list-item__title"><?php the_field('turkce_isim'); ?></a>
+                                <?php endif; ?>
+                            </h3>
+                            <?php if (get_field('latince_isim')) : ?>
+                                <h4>
+                                    <a href="<?php echo get_permalink() ?>" class="horizontal-list-item__subtitle"><?php the_field('turkce_isim') ?></a>
+                                </h4>
+                            <?php endif; ?>
+                            <p class="horizontal-list-item__description">
+                                <?php the_field('aciklama') ?>
+                            </p>
+                            <p>
+                                <ul>
+                                    <li>
+                                        <?php $author_id = get_the_author_meta('ID'); ?>
+                                        <a href="<?php echo get_author_posts_url($author_id); ?>">
+                                            <span class="horizontal-list-item__firma"><strong>Firma: </strong><?php the_field('user_full_name', 'user_' . $author_id); ?></span>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <?php $category_detay = get_the_category($post->ID);
+                                                $soncat = array_reverse($category_detay); ?>
+                                        <a href="<?php echo get_category_link($soncat[0]->cat_ID) ?>">
+                                            <span class="horizontal-list-item__firma"><strong>Kategoriler: </strong>
+                                                <?php echo $soncat[0]->name  ?></span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </p>
+                            <ul class="pt-10">
+                                <?php
+                                        $sehirler = wp_get_post_terms($post->ID, 'sehir');
+                                        if (isset($sehirler)) :
+                                            foreach ($sehirler as $sehir) :
+                                                $sehir_url = get_term_link($sehir);
+                                                $sehir_adi = $sehir->name;
+                                                ?>
+                                        <li>
+                                            <a href="<?php echo $sehir_url ?>">
+                                                <img src="<?php echo get_theme_file_uri('images/svg/green-location.svg'); ?>" alt="" style="width: 11px; height: 15px;">
+                                                <span class="horizontal-list-item__address"><?php echo $sehir_adi; ?></span>
+                                            </a>
+                                        </li>
+                                <?php
+
+                                            endforeach;
+                                        endif;
+                                        ?>
+                            </ul>
+                        </div>
+                    </div>
+                <?php endwhile; ?>
+        </div>
+        <div class="col-md-12 text-center">
+        <?php wp_pagenavi();
+        endif;  ?>
+        </div>
+    </div>
+</section>
+
+
+
+<?php get_footer(); ?>
